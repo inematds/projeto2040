@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projeto 2040 — help your child get excited about the future with real-world challenges, AI, and robotics</title>
+<meta name="description" content="In 2040, children born today will be 14. Worried about the future? Build it with your child. Get the method and 7 real-world challenges with AI and robotics for free.">
+<meta property="og:title" content="Projeto 2040: Worried about the future? Let’s build it together">
+<meta property="og:description" content="See what 2040 could look like, learn the Builder’s Cycle, and try 7 challenges at home with your child. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/projeto2040/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/projeto2040/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/projeto2040/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/projeto2040/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas e a galeria deste guia */
+.medo-anim{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 34px}
+.dia{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.medo-anim figure,.dia figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card,transparent)}
+.medo-anim img,.dia img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.medo-anim figcaption,.dia figcaption{padding:12px 14px;font-size:.95rem;line-height:1.5}
+.medo-anim figcaption b,.dia figcaption b{display:block;color:var(--amb);font-family:Sora,sans-serif;margin-bottom:4px}
+.virada{margin-top:44px;border-left:4px solid var(--amb);padding:6px 0 6px 22px;max-width:74ch}
+.virada h2{margin-top:6px}
+.questao>.quem-img{margin-bottom:20px}
+@media (max-width:900px){.dia{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.medo-anim,.dia{grid-template-columns:1fr}}
+.d1,.d2,.d3{padding:14px 6px;display:flex;flex-direction:column;gap:10px;font-size:.92rem}
+.d1-v,.d1-s,.d1-ok,.d2-b,.d2-ok,.d3-p,.d3-s,.d3-ok{opacity:.18;transition:opacity .45s,transform .45s,border-color .45s}
+.d1-v.on,.d1-s.on,.d1-ok.on,.d2-b.on,.d2-ok.on,.d3-p.on,.d3-s.on,.d3-ok.on{opacity:1}
+.d1-v{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line,#333);border-radius:10px;padding:8px 10px}
+.d1-s{font-size:.78rem;border-radius:999px;padding:2px 9px;border:1px solid var(--amb);color:var(--amb);white-space:nowrap}
+.d1-s.no{border-color:#f87171;color:#f87171}.d1-s.ok{border-color:#4ade80;color:#4ade80}
+.d1-ok,.d2-ok,.d3-ok{color:var(--amb);font-weight:700;margin:0}
+.d2{flex-direction:row;flex-wrap:wrap;align-items:flex-end}
+.d2-b{flex:1 1 20%;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem}
+.d2-b i{display:block;width:70%;height:110px;border-radius:8px 8px 2px 2px;background:linear-gradient(to top,var(--amb) var(--h),transparent var(--h));border:1px solid var(--line,#333)}
+.d2-b.cur i{border-color:var(--amb)}
+.d2 .d2-ok{flex-basis:100%}
+.d3{flex-direction:row;flex-wrap:wrap;align-items:center}
+.d3-p{border:1px solid var(--line,#333);border-radius:10px;padding:8px 10px}
+.d3-p.cur{border-color:var(--amb);transform:translateY(-3px)}
+.d3 .d3-ok{flex-basis:100%}
+@media (prefers-reduced-motion:reduce){.d1 *,.d2 *,.d3 *{transition:none}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🚀 Projeto 2040</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#visao">2040</a><a href="#jeitos">3 steps</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Projeto 2040</span> <span class="esp">help your child look forward to the future</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Your child in 2040.</span> <span class="l">Scared or excited?</span> <span class="l">Let's build that future.</span></span>
+</h1>
+<p class="lead">A child born today will be 14 in 2040. They might live in a world with fewer college degrees, fewer offices, and fewer people retiring. That can feel scary when all you do is watch. Projeto 2040 shows what that future might look like and gives you 7 challenges to try at home with your child. They cover real-world problems, AI, and robotics.</p>
+</div>
+<figure class="f2"><img alt="Projeto 2040 banner that reads “Don't fear the future. We'll build it together.”" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#visao">See 2040 in pictures</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free. The first 4 challenges cost nothing. All you need is paper, tape, and a phone you already have.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>For kids ages 6 to 14, with an adult by their side.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Go from paper to robotics with INEMA's open projects.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="A girl seen from behind building a cardboard robot car beside an adult on a sunny morning" height="675" src="../assets/hero.jpg" width="1200"/></figure>
+</div></header>
+
+<main>
+
+
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You want your child to reach 2040 excited about the future and confident enough to step in and help build it.</strong> Projeto 2040 has three parts.</p>
+<ul class="tres-j">
+<li>The vision — a Tuesday in 2040 told in pictures, from 7:00 to 22:00, with a daughter, her dad, and her grandpa.</li>
+<li>The turning point — “Don’t be afraid of the future. We’re going to build it.”</li>
+<li>The path — the Builder Cycle and 7 challenges you can do at home, from paper projects to robotics.</li>
+</ul>
+<p class="mut">This is one way to imagine 2040. The challenges are designed to work however the future unfolds.</p>
+</div></div></section>
+
+
+
+<section id="visao"><div class="wrap">
+<p class="kicker">The vision</p>
+<h2>A Tuesday in 2040</h2>
+<p class="sub">A girl born in 2026. Her dad is 44. Her grandfather is 76. An ordinary day from 7 a.m. to 10 p.m.</p>
+<div class="medo-anim">
+<figure><img alt="A girl curled up in bed at night, scrolling through videos on her phone" height="675" loading="lazy" src="../assets/medo.jpg" width="1200"/><figcaption><b>Scared</b> She just scrolls and watches the future arrive.</figcaption></figure>
+<figure><img alt="The same girl in the morning, building a cardboard car with a motor" height="675" loading="lazy" src="../assets/animada.jpg" width="1200"/><figcaption><b>Excited</b> She gets to work building something, with an adult by her side.</figcaption></figure>
+</div>
+<div class="dia">
+<figure><img alt="A teen building a water filter out of bottles in a neighborhood workshop" height="675" loading="lazy" src="../assets/t07.jpg" width="1200"/><figcaption><b>7 a.m. · the daughter, 14</b> No school building or tests that reward memorization. She goes to a workshop three days a week. This month, she's building a water filter with teens from other countries over a video call. Her portfolio shows what she's made over 9 years.</figcaption></figure>
+<figure><img alt="A dad working on his laptop at the kitchen table in the morning" height="675" loading="lazy" src="../assets/t10.jpg" width="1200"/><figcaption><b>10 a.m. · the dad, 44</b> He works from the kitchen with AI agents. His team came together for one project and will split up when it's done. People ask, "What are you building?" The old question, "Where do you work?" has faded away.</figcaption></figure>
+<figure><img alt="A white-haired man teaching two young people at a workbench" height="675" loading="lazy" src="../assets/t12.jpg" width="1200"/><figcaption><b>Noon · the grandfather, 76</b> He's on his fifth career. He worked as an accountant, ran a firm, and taught classes. Now he teaches young people about 10 hours a week. The rest of his time is his own.</figcaption></figure>
+<figure><img alt="Three teens sitting on the grass in a park, discussing a prototype" height="675" loading="lazy" src="../assets/t14.jpg" width="1200"/><figcaption><b>2 p.m. · outdoors</b> The AI handles memorizing, calculating, and drafting. She learns what only other people can teach her. She learns to disagree without fighting, make decisions together, and develop good taste.</figcaption></figure>
+<figure><img alt="A teen's hands closing a box with a water filter inside" height="675" loading="lazy" src="../assets/t18.jpg" width="1200"/><figcaption><b>6 p.m. · her first paid job</b> A company saw the filter and ordered three. She's 14, and everyone in the family takes it in stride.</figcaption></figure>
+<figure><img alt="Three generations of a family eating dinner together without screens" height="675" loading="lazy" src="../assets/t22.jpg" width="1200"/><figcaption><b>10 p.m. · at home</b> Nobody worked 8 hours today. The family had more time together than many families do today, when both parents are stuck in traffic.</figcaption></figure>
+</div>
+<div class="virada">
+<p class="kicker">The turning point</p>
+<h2>Don't be afraid of the future. We're going to build it.</h2>
+<p>"No diploma, no office, no retirement" sounds like a threat. Read it again with the suspense music off. You can show what you know in more ways than with a diploma. Parents get back the time the office used to take from them. You can step back from work in stages, an option for people who might otherwise never get to retire. Teach a child to build, and that threat becomes freedom.</p>
+</div>
+</div></section>
+
+
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>This is for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="A mom sits on the couch next to her daughter, who is holding a phone" class="quem-img" height="507" loading="lazy" src="../assets/quem-tela.jpg" width="760"/>
+<h3>Your child is always on their phone</h3>
+<p>They spend their time watching instead of making things. You want to swap some screen time for challenges that teach them to think, without a fight.</p>
+<p class="usa">Start with: <a href="https://github.com/inematds/projeto2040/blob/main/desafios/01-isso-e-real.md" target="_blank" rel="noopener">Is This Real?</a> (in Portuguese) · <a href="https://github.com/inematds/projeto2040/blob/main/desafios/02-o-robo-da-rotina.md" target="_blank" rel="noopener">A Robot for Your Daily Routine</a> (in Portuguese)</p></article>
+<article class="pub"><img alt="A dad sits at a table while a child works on a cardboard car" class="quem-img" height="507" loading="lazy" src="../assets/quem-construir.jpg" width="760"/>
+<h3>You want to build things together</h3>
+<p>Your child asks "why?" all the time. You want to help them put that curiosity to work by building a robot, solving a problem, or making their first sale.</p>
+<p class="usa">Start with: <a href="https://github.com/inematds/projeto2040/blob/main/desafios/05-meu-primeiro-robo.md" target="_blank" rel="noopener">My First Robot</a> (in Portuguese) · <a href="https://github.com/inematds/projeto2040/blob/main/desafios/06-o-que-os-outros-querem.md" target="_blank" rel="noopener">What Do Other People Want?</a> (in Portuguese)</p></article>
+<article class="pub"><img alt="An educator in a school workshop with workbenches and scrap materials in the background" class="quem-img" height="507" loading="lazy" src="../assets/quem-turma.jpg" width="760"/>
+<h3>You lead a group</h3>
+<p>You teach a class, run a workshop, or lead a community project. You can use the same challenges with your group by splitting it into teams of 3 or 4.</p>
+<p class="usa">Start with: <a href="https://github.com/inematds/projeto2040/blob/main/desafios/07-projeto-de-6-semanas.md" target="_blank" rel="noopener">The 6-Week Project</a> (in Portuguese)</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="The Builder's Cycle: observe the real world, try things out, focus, build, measure, and share" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>How to use the project in 4 steps</h2>
+<p class="sub">These steps build on the Builder's Cycle, shown in 6 steps above. It's how Nei from INEMA teaches his kids to explore the real world, use social media, build a routine, stick with things without burning out, have fun, try things before choosing, and learn how to sell.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Imagine a Tuesday in 2040 together</h3></header>
+<div class="quem"><span class="tag">You</span><p>Show your child the pictures on this page and ask, "What would you want to do that day?" Keep it casual, like any other conversation.</p></div>
+<p class="porque"><span>Why</span> Kids need to picture a hopeful future that could really happen before they'll want to help build it. It's easy to feel afraid when you can't picture what's ahead.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Set a routine together</h3></header>
+<div class="quem"><span class="tag">You</span><p>Set aside 30 minutes, 3 times a week, on the same days each week. Make it as regular as brushing your teeth. Print out the current challenge.</p></div>
+<p class="porque"><span>Why</span> Without a set time, screen time wins. With a routine, the challenge becomes a habit in a few weeks.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Your child does the challenge with you nearby</h3></header>
+<div class="quem"><span class="tag">Your child</span><p>Asks questions, tests ideas, builds, and records the result on the challenge scorecard.</p></div>
+<div class="quem"><span class="tag">You</span><p>Help out and keep your child safe. When it's time to use AI, type in your child's question and read the answer together.</p></div>
+<p class="porque"><span>Why</span> Questions matter more than answers. When your child asks "Why?", ask them, "How can we find out?"</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Your child shares their work and takes the next step</h3></header>
+<div class="quem"><span class="tag">Your child</span><p>Saves the result in their portfolio and shows it to someone who doesn't live with them, like a grandparent, neighbor, or classmate.</p></div>
+<div class="quem"><span class="tag">You</span><p>Pick the next challenge together. Start with the free ones and move on to robotics when your child asks.</p></div>
+<p class="porque"><span>Why</span> In 2040, your portfolio is your résumé. Sharing your work with others is the first step in learning how to sell.</p>
+</article>
+</div>
+</div></section>
+
+
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 3 steps</p>
+<h2>Seven challenges in three steps, from paper to robotics</h2>
+<p class="sub">Each challenge lists the ages, time, materials, and cost. It also includes a real-world question, a mission, a scoreboard, and what to save in the portfolio.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="5" data-ms="900"><div class="ctl"><span>Video Detective</span><button data-btn="" type="button">Pause</button></div>
+<div class="d1"><div class="d1-v" data-at="1"><span>🎬 "a robot does it all on its own"</span><b class="d1-s" data-at="3">half-truth</b></div><div class="d1-v" data-at="1"><span>🎬 "I got rich in 1 week"</span><b class="d1-s no" data-at="4">made up</b></div><div class="d1-v" data-at="2"><span>🎬 "how a motor works"</span><b class="d1-s ok" data-at="4">true</b></div><p class="d1-ok" data-at="5">Who made it? What do they gain? Is there another source?</p></div></div>
+<div class="jl-txt">
+<p class="num">Step 1 · free</p>
+<h3>Explore the real world</h3>
+<p class="bom">Find out how things really work, including what goes on behind the scenes on social media.</p>
+<p><b>Challenge 1, Is This Real?</b> (ages 8 to 14): Kids play detective and give a verdict on each of 3 videos. <b>Challenge 2, The Morning Robot</b> (ages 6 to 12): Kids write a "program" for their morning routine. The adult plays the robot and follows the instructions to the letter.</p>
+<p class="analogia">Like in everyday life: Before cooking, kids learn what each ingredient is and where it comes from.</p>
+<ul class="chips"><li>family smartphone</li><li>paper and tape</li><li>2 to 3 sessions</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="6" data-ms="800"><div class="ctl"><span>Try It First</span><button data-btn="" type="button">Pause</button></div>
+<div class="d2"><div class="d2-b" data-at="1"><i style="--h:55%"></i><span>create with AI</span></div><div class="d2-b" data-at="2"><i style="--h:90%"></i><span>build</span></div><div class="d2-b" data-at="3"><i style="--h:40%"></i><span>code</span></div><div class="d2-b" data-at="4"><i style="--h:65%"></i><span>film</span></div><p class="d2-ok" data-at="5">Pick: build</p><p class="d2-ok" data-at="6">Scoreboard: 3 → 6 → 8 → 10 soccer ball taps</p></div></div>
+<div class="jl-txt">
+<p class="num">Step 2 · free</p>
+<h3>Try things out and stick with them at your own pace</h3>
+<p class="bom">Try everything before choosing, then track how much effort you put in.</p>
+<p><b>Challenge 3, Try It First</b> (ages 6 to 14): Kids spend 4 weeks trying 4 activities (create with AI, build, code in Scratch, and film). Then they pick one. <b>Challenge 4, Effort Scoreboard</b> (ages 8 to 14): Set a small goal, practice for 10 minutes a day, and make a chart each week. One rule: "If you start crying, stop for the day."</p>
+<p class="analogia">Like in everyday life: Taste a dish before deciding you don’t like it. Practice a little every day instead of a lot once in a while.</p>
+<ul class="chips"><li>what you have at home</li><li>4 weeks each</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5" data-ms="900"><div class="ctl"><span>From Problem to Delivery</span><button data-btn="" type="button">Pause</button></div>
+<div class="d3"><span class="d3-p" data-at="1">🗣️ 5 interviews</span><span class="d3-s" data-at="2">→</span><span class="d3-p" data-at="2">🛠️ prototype</span><span class="d3-s" data-at="3">→</span><span class="d3-p" data-at="3">📏 test</span><span class="d3-s" data-at="4">→</span><span class="d3-p" data-at="4">📦 delivery</span><p class="d3-ok" data-at="5">"Would you use it? How much would you pay?"</p></div></div>
+<div class="jl-txt">
+<p class="num">Step 3 · starting at R$20</p>
+<h3>Build, show, and sell</h3>
+<p class="bom">Build something, try robotics if you can, and find out what other people need.</p>
+<p class="mut">Start with a motorized toy car, then move on to a robot. In the free Robótica do Zero ao Expert course, you’ll build a robot that makes its own decisions. The parts are sold separately.</p>
+<p><b>Challenge 5, My First Robot</b> (ages 9 to 14): Build a motorized cardboard car, measure how it performs, and improve it. Then move on to INEMA’s robotics projects. <b>Challenge 6, What Do Other People Want?</b> (ages 10 to 14): Interview 5 people, then solve the most common problem and offer them your solution. <b>Challenge 7, The 6-Week Project</b> (ages 10 to 14): Put it all together and deliver something people can use, like the water filter in the story.</p>
+<p class="analogia">Like in everyday life: Think of a lemonade stand that starts by asking "Who’s thirsty?"</p>
+<ul class="chips"><li>small motor R$20–40</li><li>up to R$50 for the project</li><li>6 weeks</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Step 1: Explore the real world</th><th>Step 2: Try things out and stick with them</th><th>Step 3: Build and sell</th></tr></thead>
+<tbody>
+<tr><th>Challenges</th><td>1 Is This Real? · 2 The Morning Robot</td><td>3 Try It First · 4 Effort Scoreboard</td><td>5 My First Robot · 6 What Do Other People Want? · 7 The 6-Week Project</td></tr>
+<tr><th>Ages</th><td>6 to 14</td><td>6 to 14</td><td>9 to 14</td></tr>
+<tr><th>Cost</th><td>free</td><td>free</td><td>R$20 to R$50</td></tr>
+<tr><th>How to use AI</th><td>investigate a video, with the adult typing</td><td>create an image and ask for a new way to practice</td><td>brainstorm solutions and get answers to questions about building</td></tr>
+<tr><th>For the portfolio</th><td>the "detective journal" and the morning routine flowchart</td><td>the scoreboard and the activity you picked</td><td>the robot, the interview, and what you delivered</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Three questions before you get started</h2>
+<div class="questao">
+<img alt="Three teenagers discussing a prototype in a public square" class="quem-img" height="675" loading="lazy" src="../assets/t14.jpg" width="1200"/>
+<h3 class="q-tit"><span>1</span>Can kids use AI? At what age?</h3>
+<p class="sub">In Brazil, 65% of kids ages 9 to 17 who go online already use generative AI (Cetic.br, TIC Kids Online Brasil 2025). Kids are already using it. Are they getting guidance from an adult?</p>
+<div class="duas">
+<div class="bloco">
+<h3>The project rule</h3>
+<p>The adult operates the AI. The child asks questions, thinks things through, and makes decisions. The adult types the prompt, they read the answer together, and then they talk about what the AI said.</p>
+</div>
+<div class="bloco">
+<h3>It works without AI, too</h3>
+<p class="mut">Challenges 1, 2, and 4 can be done with just paper. AI is an optional tool.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> Think of a kitchen knife. The child learns to cook, and the adult handles the sharp knife until the child is ready.</p>
+</div>
+<div class="questao">
+<img alt="A teenage girl's hands packing a water filter for shipping" class="quem-img" height="675" loading="lazy" src="../assets/t18.jpg" width="1200"/>
+<h3 class="q-tit"><span>2</span>Is it too early to teach kids how to sell?</h3>
+<p class="sub">Here, selling means finding out what people care about and solving a problem for them. Any money they earn goes to the adult.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What the child learns</h3>
+<ul class="lista sim">
+<li><div><strong>Listen before making an offer.</strong><span>Do five interviews before making anything.</span></div></li>
+<li><div><strong>Handle hearing "no."</strong><span>If nobody wants what you made, you can make changes and try again.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Safety rules</h3>
+<ul class="lista">
+<li><div><strong>Stick to people the family knows</strong><span>and always have an adult nearby.</span></div></li>
+<li><div><strong>Keep personal information off social media.</strong><span>The portfolio belongs to the family. Parents decide whether to share it.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> Think of a school science fair where someone actually uses what the child made.</p>
+</div>
+<div class="questao">
+<img alt="Three generations of a family having dinner together" class="quem-img" height="675" loading="lazy" src="../assets/t22.jpg" width="1200"/>
+<h3 class="q-tit"><span>3</span>What if 2040 looks nothing like this?</h3>
+<p class="sub">It might look completely different. That Tuesday in 2040 is one possible future. The challenges are designed to help kids no matter what happens.</p>
+<div class="duas">
+<div class="bloco">
+<h3>If the scenario plays out</h3>
+<p>By age 14, the child has a portfolio of things they've made. They know how to track the effort they put in and find out what other people need.</p>
+</div>
+<div class="bloco">
+<h3>If the future looks different</h3>
+<p class="mut">By age 14, the child has built things with their family, learned to question videos that might be fake, and figured out how to keep trying without getting discouraged. Those skills will still come in handy.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> Think about learning to swim. You may not know if there'll be a pool on your trip, but knowing how to swim can come in handy anytime.</p>
+</div>
+</div></section>
+
+
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you start</p>
+<h2>What you’ll need and what the project doesn’t promise</h2>
+<p class="sub"><strong>You can start today for free.</strong> Robotics comes in at step 3, and only if your child asks for it.</p>
+<div class="duas">
+<div class="bloco">
+<h3>You’ll need</h3>
+<ul class="lista sim">
+<li><div><strong>30 minutes, 3 times a week.</strong><span>Stick to the same days each week and put your phone away.</span></div></li>
+<li><div><strong>Paper, a pen, and masking tape.</strong><span>The challenges open in your browser and are ready to print.</span></div></li>
+<li><div><strong>R$20 to R$50 for step 3.</strong><span>That’s an estimate for a small motor, a battery holder, and project supplies. Prices vary by store.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What the project doesn’t promise</h3>
+<ul class="lista">
+<li><div><strong>A glimpse of what 2040 will actually be like.</strong><span>The project gives you one possible future to prepare for.</span></div></li>
+<li><div><strong>That your child will become a programmer or a business owner.</strong><span>The same cycle works for any interest, from drawing and cooking to playing soccer.</span></div></li>
+<li><div><strong>A replacement for school.</strong><span>The challenges build on what your child learns at school with activities you can do at home.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>Paste this prompt into your AI to get started today</h2>
+<ol class="tres">
+<li><p>Open ChatGPT, Claude, or the AI you already use.</p></li>
+<li><p>Paste the prompt and share your child's age and interests. The AI reads the project and makes a plan for the first month.</p></li>
+<li><p>Print the first challenge and pick a day. If you'd rather skip the AI, open the printable challenges directly.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Copy this prompt as is and let the AI read it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read Projeto 2040 at https://github.com/inematds/projeto2040 (the README, the method in desafios/00-o-metodo.md, and the 7 challenges). My child is [age] years old and likes [interests]. Use plain language. 1) Explain the Builder Cycle to me in 5 lines. 2) Pick the first 3 challenges for my child, starting with the free ones, and explain why you chose them. 3) Make a schedule for the first month with 30-minute sessions 3 times a week. 4) Tailor the first challenge to my child's interests. My child only uses AI with me there, and I do all the typing. Don't make up numbers. Treat 2040 as a scenario, not a prediction.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to print?</h3><p class="mut">The method and all 7 challenges are on one page you can print or save as a PDF. <a href="https://inematds.github.io/projeto2040/desafios/imprimir/" target="_blank" rel="noopener">Open the challenges</a> (in Portuguese).</p></div>
+<div class="bloco"><h3>Where can I download it?</h3><p class="mut">There's nothing to install. You'll find all the printable challenges in the repository at <a href="https://github.com/inematds/projeto2040" target="_blank" rel="noopener">github.com/inematds/projeto2040</a>.</p></div>
+<div class="bloco"><h3>Is it technical?</h3><p class="mut">No technical skills are needed. If you want to build or check the challenges yourself, see the <a href="https://github.com/inematds/projeto2040/blob/main/README.en.md" target="_blank" rel="noopener">README</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Watch the project in action</h2>
+
+
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>The project by the numbers</h2>
+<div class="numeros">
+<div class="numero"><b>14 years old</b><span>is how old a child born in 2026 will be in 2040. That’s a whole childhood.</span></div>
+<div class="numero"><b>65%</b><span>of internet users ages 9 to 17 in Brazil already use generative AI (Cetic.br, TIC Kids Online Brasil 2025).</span></div>
+<div class="numero"><b>R$ 0</b><span>is what the first 4 challenges cost. All you need is paper, tape, and a phone you already have at home.</span></div>
+<div class="numero"><b>149 tests</b><span>check the 7 challenges and the printable version after every change. All tests passed on December 18, 2026.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">See <a href="https://github.com/inematds/projeto2040/blob/main/FONTES.md" target="_blank" rel="noopener">FONTES.md</a> for the source of the Cetic.br statistic (in Portuguese).</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Do I need to know much about technology?</summary><p>No. The first 4 challenges just take paper and a conversation. At Level 3, robotics starts with cardboard and a small motor. Save the more technical INEMA projects for when your child asks for them.</p></details>
+<details><summary>Does it cost anything?</summary><p>The project is free and open to everyone. Challenges 1 through 4 cost nothing. Materials for Level 3 are estimated to cost R$20 to R$50. If you use AI, you can use your own free or paid account.</p></details>
+<details><summary>Will this work if my child doesn't like technology?</summary><p>Yes. The Builder Cycle works with any interest. Look at the real world, test, focus, build, measure, and show what you made. Challenge 3 helps your child discover what they enjoy.</p></details>
+<details><summary>What if my child gives up halfway through?</summary><p>That happens. Keep practice short and stop if your child starts to cry. Compare their progress only with where they were yesterday. Try the challenge again the following week.</p></details>
+<details><summary>How is this different from the Vida 2040 kit?</summary><p>The <a href="https://inematds.github.io/vida2040/guia/en/" target="_blank" rel="noopener">Vida 2040</a> kit has planning worksheets for parents and teachers. Projeto 2040 gives kids a vision in pictures and challenges that put it into practice.</p></details>
+<details><summary>Can we do this at school?</summary><p>Yes. The same challenges work in groups of 3 or 4, and the 6-week project fits into a school quarter.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>What will your child build this week?</h2>
+<p>Projeto 2040 is free to use online at inema.club.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+<p class="tresv"><a href="https://inematds.github.io/projeto2040/desafios/imprimir/" target="_blank" rel="noopener">Printable challenges (in Portuguese)</a><a href="https://github.com/inematds/projeto2040" target="_blank" rel="noopener">The project on GitHub</a><a href="https://inematds.github.io/robot/" target="_blank" rel="noopener">Robotics from Beginner to Expert (in Portuguese)</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Projeto 2040 · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/projeto2040" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='projeto2040-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Desafio 4 — Placar do esforço
 
-**Idade:** 8 a 14 anos · **Tempo:** 4 semanas, 5 minutos por dia · **Material:** papel e caneta (custo zero)
+**Idade:** 8 a 14 anos · **Tempo:** 4 semanas, 10 minutos por dia · **Material:** papel e caneta (custo zero)
 **Passos do ciclo:** 5. Medir e ajustar · Rotina
 
 ## A pergunta do mundo real
@@ -11,7 +11,7 @@ Ninguém fica bom em nada de um dia para o outro: nem o jogador de futebol, nem 
 
 1. **Escolher uma meta pequena e medível.** Exemplos: fazer 10 embaixadinhas, ler 20 páginas por semana, digitar mais rápido, resolver um cubo mágico, desenhar uma mão que pareça mão.
 2. **Definir o número.** Onde a criança está hoje? Onde quer chegar em 4 semanas?
-3. **Treinar um pouco todo dia.** 10 a 15 minutos, não mais. Anotar o número no placar.
+3. **Treinar um pouco todo dia.** 10 minutos, não mais. Anotar o número no placar.
 4. **Olhar o gráfico toda semana.** Ligar os pontos. Subiu? Parou? O que mudou nos dias bons?
 5. **Ajustar o jeito, não aumentar o sofrimento.** Se travou, perguntar à IA (o adulto digita): "Estou treinando ___ e parei em ___. Que jeito diferente eu posso tentar?". Testar uma ideia por semana.
 
