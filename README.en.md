@@ -45,6 +45,28 @@ For families already using the [Vida 2040](https://inematds.github.io/vida2040/g
 - **Playbook** · Each challenge has its own step-by-step instructions. There’s no system to build.
 - **Kit** · This repository includes the challenges in Markdown, the printable page, and the test suite.
 
+## What’s in the kit
+
+This kit helps you build the future with your child at home: a simple method and 7 challenges covering the real world, AI, and robotics, with a scoreboard to track progress. Here’s what you get:
+
+**The method and the 7 challenges**
+
+- **[The Builder Cycle (in Portuguese)](desafios/00-o-metodo.md)**: explains the method in 6 steps, the routine of 30 minutes, 3 times a week, and the three rules for the adult.
+- **[Challenge 1: Is This Real? (in Portuguese)](desafios/01-isso-e-real.md)**: teaches kids to investigate 3 videos or posts with 4 detective questions and give a verdict (ages 8 to 14).
+- **[Challenge 2: The Morning Robot (in Portuguese)](desafios/02-o-robo-da-rotina.md)**: turns the morning routine into instructions that the adult follows like a robot, so the child can fix them (ages 6 to 12).
+- **[Challenge 3: Try It First (in Portuguese)](desafios/03-teste-antes-de-gostar.md)**: sets up 4 experiments over 4 weeks: create with AI, build, code, and film. At the end, the child picks one.
+- **[Challenge 4: Effort Scoreboard (in Portuguese)](desafios/04-placar-do-esforco.md)**: tracks a small goal for 4 weeks, with 10 minutes a day and rules for practicing without burning out.
+- **[Challenge 5: My First Robot (in Portuguese)](desafios/05-meu-primeiro-robo.md)**: walks you through building a cardboard car with a motor, the step before a robot. Materials cost R$ 20 to R$ 40 (estimate).
+- **[Challenge 6: What Do Other People Want? (in Portuguese)](desafios/06-o-que-os-outros-querem.md)**: gets kids to interview 5 people they know, find a problem, and test a low-cost solution.
+- **[Challenge 7: The 6-Week Project (in Portuguese)](desafios/07-projeto-de-6-semanas.md)**: brings all the steps together in a project for a real person, with a weekly plan, examples, and a final presentation.
+
+**What else is included**
+
+- **[Print-ready page (in Portuguese)](desafios/imprimir/index.html)**: gathers the method and the 7 challenges on a single page, with a print button and blank scoreboards to fill in by hand.
+- **[List of sources (in Portuguese)](FONTES.md)**: shows where the project's data comes from, what is only an estimate, and which unsupported claims it doesn't repeat.
+- **[Print page builder](tools/montar_impressao.py)**: rebuilds the print page when you change the text of a challenge. It's optional and requires Python 3 on your computer.
+- **[Automatic check](tools/checar.py)**: checks that each challenge has ages, time, materials, a mission, and a scoreboard, and tells you what's missing. Requires Python 3.
+
 ---
 
 ## The process from start to finish

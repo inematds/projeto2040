@@ -45,6 +45,28 @@ Para as famílias que já usam o kit de planejamento [Vida 2040](https://inematd
 - **Playbook:** não se aplica. Não há sistema para construir; o "passo a passo" é cada desafio.
 - **Kit:** este repositório, com os desafios em Markdown, a página para imprimir e a suíte de conferência.
 
+## O que vem no kit
+
+Este kit serve para você construir o futuro com seu filho em casa: um método simples e 7 desafios de mundo real, IA e robótica, com placar para ver o avanço. Para isso, você recebe:
+
+**O método e os 7 desafios**
+
+- **[O Ciclo do Construtor](desafios/00-o-metodo.md)**: explica o método em 6 passos, a rotina de 30 minutos, 3 vezes por semana, e as três regras do adulto.
+- **[Desafio 1: Isso é real?](desafios/01-isso-e-real.md)**: ensina a criança a investigar 3 vídeos ou posts com 4 perguntas de detetive e a dar um veredito (8 a 14 anos).
+- **[Desafio 2: O robô da rotina](desafios/02-o-robo-da-rotina.md)**: transforma a rotina da manhã em instruções que o adulto segue como robô, para a criança corrigir (6 a 12 anos).
+- **[Desafio 3: Teste antes de gostar](desafios/03-teste-antes-de-gostar.md)**: propõe 4 experimentos em 4 semanas: criar com IA, montar, programar e filmar. No fim, a criança escolhe um.
+- **[Desafio 4: Placar do esforço](desafios/04-placar-do-esforco.md)**: acompanha uma meta pequena por 4 semanas, com 10 minutos por dia e regras para treinar sem sofrer.
+- **[Desafio 5: Meu primeiro robô](desafios/05-meu-primeiro-robo.md)**: guia a montagem de um carrinho de papelão com motor, o passo antes do robô. Material de R$ 20 a R$ 40 (estimativa).
+- **[Desafio 6: O que os outros querem?](desafios/06-o-que-os-outros-querem.md)**: leva a criança a entrevistar 5 pessoas conhecidas, achar um problema e testar uma solução barata.
+- **[Desafio 7: O projeto de 6 semanas](desafios/07-projeto-de-6-semanas.md)**: junta todos os passos num projeto para alguém de verdade, com plano semanal, exemplos e apresentação final.
+
+**O que vem junto**
+
+- **[Página pronta para imprimir (em português)](desafios/imprimir/index.html)**: reúne o método e os 7 desafios numa página só, com botão de imprimir e placares em branco para preencher à mão.
+- **[Lista de fontes](FONTES.md)**: mostra de onde vêm os dados do projeto, o que é só estimativa e quais frases sem base ele não repete.
+- **[Montador da página de impressão](tools/montar_impressao.py)**: refaz a página de imprimir quando você muda o texto de um desafio. É opcional e precisa de Python 3 no computador.
+- **[Conferência automática](tools/checar.py)**: confere se cada desafio tem idade, tempo, material, missão e placar, e avisa o que falta. Precisa de Python 3.
+
 ---
 
 ## O processo, do início ao fim

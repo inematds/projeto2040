@@ -46,6 +46,28 @@ Para las familias que ya usan el kit de planificación [Vida 2040](https://inema
 - **Playbook.** No aplica. Cada reto incluye su propio paso a paso.
 - **Kit.** Este repositorio contiene los retos en Markdown, la página para imprimir y la suite de comprobación.
 
+## Qué incluye el kit
+
+Este kit te ayuda a construir el futuro con tu hijo en casa: un método sencillo y 7 desafíos sobre el mundo real, la IA y la robótica, con un marcador para ver el avance. Para eso, recibes lo siguiente:
+
+**El método y los 7 desafíos**
+
+- **[El Ciclo del Constructor (en portugués)](desafios/00-o-metodo.md)**: explica el método en 6 pasos, la rutina de 30 minutos, 3 veces por semana, y las tres reglas del adulto.
+- **[Desafío 1: ¿Esto es real? (en portugués)](desafios/01-isso-e-real.md)**: le enseña al niño a investigar 3 videos o publicaciones con 4 preguntas de detective y a dar un veredicto (8 a 14 años).
+- **[Desafío 2: El robot de la rutina (en portugués)](desafios/02-o-robo-da-rotina.md)**: convierte la rutina de la mañana en instrucciones que el adulto sigue como robot, para que el niño las corrija (6 a 12 años).
+- **[Desafío 3: Prueba antes de elegir (en portugués)](desafios/03-teste-antes-de-gostar.md)**: propone 4 experimentos en 4 semanas: crear con IA, armar, programar y grabar. Al final, el niño elige uno.
+- **[Desafío 4: Marcador del esfuerzo (en portugués)](desafios/04-placar-do-esforco.md)**: acompaña una meta pequeña durante 4 semanas, con 10 minutos al día y reglas para practicar sin agobiarse.
+- **[Desafío 5: Mi primer robot (en portugués)](desafios/05-meu-primeiro-robo.md)**: guía el armado de un carrito de cartón con motor, el paso previo al robot. Materiales de R$ 20 a R$ 40 (estimado).
+- **[Desafío 6: ¿Qué quieren los demás? (en portugués)](desafios/06-o-que-os-outros-querem.md)**: lleva al niño a entrevistar a 5 personas conocidas, encontrar un problema y probar una solución barata.
+- **[Desafío 7: El proyecto de 6 semanas (en portugués)](desafios/07-projeto-de-6-semanas.md)**: reúne todos los pasos en un proyecto para alguien de verdad, con plan semanal, ejemplos y presentación final.
+
+**Qué más incluye**
+
+- **[Página lista para imprimir (en portugués)](desafios/imprimir/index.html)**: reúne el método y los 7 desafíos en una sola página, con botón de imprimir y marcadores en blanco para llenar a mano.
+- **[Lista de fuentes (en portugués)](FONTES.md)**: muestra de dónde vienen los datos del proyecto, qué es solo una estimación y qué frases sin sustento no repite.
+- **[Generador de la página para imprimir](tools/montar_impressao.py)**: vuelve a armar la página para imprimir cuando cambias el texto de un desafío. Es opcional y necesita Python 3 en la computadora.
+- **[Revisión automática](tools/checar.py)**: revisa que cada desafío tenga edad, tiempo, materiales, misión y marcador, y avisa qué falta. Necesita Python 3.
+
 ---
 
 ## El proceso, de principio a fin
