@@ -45,6 +45,13 @@ For families already using the [Vida 2040](https://inematds.github.io/vida2040/g
 - **Playbook** · Each challenge has its own step-by-step instructions. There’s no system to build.
 - **Kit** · This repository includes the challenges in Markdown, the printable page, and the test suite.
 
+## How much it costs
+
+The guide and the kit are free, and the first 4 challenges cost nothing. For the robotics and project challenges, supplies run between R$20 and R$50 (estimate as of 12/17/2026, prices vary by store). The AI is the one in your own account, free or paid, and the kit doesn't charge for usage.
+
+- **🧠 AI:** Puts together the plan for the first month and helps with the challenges by offering ideas, answering questions, and creating an image. You type in the chat, and that counts against your account's limit.
+- **⚙️ Software, no AI:** The challenges open in your browser and are ready to print. If you change any text, an optional Python program rebuilds the page without using any AI.
+
 ## What’s in the kit
 
 This kit helps you build the future with your child at home: a simple method and 7 challenges covering the real world, AI, and robotics, with a scoreboard to track progress. Here’s what you get:

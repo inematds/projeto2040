@@ -46,6 +46,13 @@ Para las familias que ya usan el kit de planificación [Vida 2040](https://inema
 - **Playbook.** No aplica. Cada reto incluye su propio paso a paso.
 - **Kit.** Este repositorio contiene los retos en Markdown, la página para imprimir y la suite de comprobación.
 
+## Cuánto cuesta
+
+La guía y el kit son gratis, y los 4 primeros desafíos cuestan cero. En los de robótica y proyecto, el material cuesta entre R$ 20 y R$ 50 (precio aproximado al 17/12/2026, según la tienda). La IA es la de tu cuenta, gratuita o de pago, y el kit no cobra por uso.
+
+- **🧠 IA:** Arma el plan del primer mes y ayuda en los desafíos con ideas, dudas y una imagen. Tú escribes en el chat, y eso consume el límite de tu cuenta.
+- **⚙️ Programa, sin IA:** Los desafíos se abren en el navegador, listos para imprimir. Si cambias un texto, un programa opcional en Python vuelve a generar la página, sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a construir el futuro con tu hijo en casa: un método sencillo y 7 desafíos sobre el mundo real, la IA y la robótica, con un marcador para ver el avance. Para eso, recibes lo siguiente:

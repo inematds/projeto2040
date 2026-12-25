@@ -45,6 +45,13 @@ Para as famílias que já usam o kit de planejamento [Vida 2040](https://inematd
 - **Playbook:** não se aplica. Não há sistema para construir; o "passo a passo" é cada desafio.
 - **Kit:** este repositório, com os desafios em Markdown, a página para imprimir e a suíte de conferência.
 
+## Quanto custa
+
+O guia e o kit são grátis, e os 4 primeiros desafios custam zero. Nos de robótica e projeto, o material fica entre R$ 20 e R$ 50 (estimativa de 17/12/2026, varia por loja). A IA é a da sua conta, gratuita ou paga, e o kit não cobra por uso.
+
+- **🧠 IA:** Monta o plano do primeiro mês e ajuda nos desafios com ideias, dúvidas e uma imagem. Você digita no chat, e isso gasta o limite da sua conta.
+- **⚙️ Programa, sem IA:** Os desafios abrem no navegador, prontos para imprimir. Se você mudar um texto, um programa opcional em Python refaz a página, sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para você construir o futuro com seu filho em casa: um método simples e 7 desafios de mundo real, IA e robótica, com placar para ver o avanço. Para isso, você recebe:
